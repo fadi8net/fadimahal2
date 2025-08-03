@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1 class="mb-4">تأكيد الحذف</h1>
+
+<div class="card">
+    <div class="card-body">
+        <p>هل أنت متأكد من أنك تريد حذف تركيب "{{ installation.installation_site }}" بتاريخ {{ installation.installation_date|date:"Y-m-d" }}؟</p>
+        
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">نعم، احذف</button>
+            <a href="{% url 'installations:detail' installation.pk %}" class="btn btn-secondary">إلغاء</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+{% load custom_filters %}
+{% block content %}
+<h1 class="mb-4">{{ title }}</h1>
+
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <div class="row">
+        <div class="col-md-6">
+            <div class="mb-3">
+                {{ form.installation_site.label_tag }}
+                {{ form.installation_site }}
+                {{ form.installation_site.errors }}
+            </div>
+            
+            <div class="mb-3">
+                {{ form.installation_date.label_tag }}
+                {{ form.installation_date }}
+                {{ form.installation_date.errors }}
+            </div>
+            
+            <div class="mb-3">
+                {{ form.price_offer.label_tag }}
+                {{ form.price_offer }}
+                {{ form.price_offer.errors }}
+            </div>
+            
+            <div class="mb-3">
+                {{ form.purchase_invoice_number.label_tag }}
+                {{ form.purchase_invoice_number }}
+                {{ form.purchase_invoice_number.errors }}
+            </div>
+            
+            <div class="mb-3">
+                {{ form.purchase_invoice_file.label_tag }}
+                {{ form.purchase_invoice_file }}
+                {{ form.purchase_invoice_file.errors }}
+            </div>
+        </div>
+        
+        <div class="col-md-6">
+            <div class="mb-3">
+                {{ form.total_purchase_invoice.label_tag }}
+                {{ form.total_purchase_invoice }}
+                {{ form.total_purchase_invoice.errors }}
+            </div>
+            
+            <div class="mb-3">
+                {{ form.total_paid.label_tag }}
+                {{ form.total_paid }}
+                {{ form.total_paid.errors }}
+            </div>
+            
+            <div class="mb-3">
+                {{ form.organization_invoice_file.label_tag }}
+                {{ form.organization_invoice_file }}
+                {{ form.organization_invoice_file.errors }}
+            </div>
+            
+            <div class="mb-3">
+                {{ form.installation_cost.label_tag }}
+                {{ form.installation_cost }}
+                {{ form.installation_cost.errors }}
+            </div>
+            
+            <div class="mb-3">
+                {{ form.technician_name.label_tag }}
+                {{ form.technician_name }}
+                {{ form.technician_name.errors }}
+            </div>
+        </div>
+    </div>
+    
+    <button type="submit" class="btn btn-primary">حفظ</button>
+    <a href="{% url 'installations:list' %}" class="btn btn-secondary">إلغاء</a>
+</form>
+{% endblock %}

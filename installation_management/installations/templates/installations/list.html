@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% load humanize %}
+{% load custom_filters %}
+{% block content %}
+<h1 class="mb-4">قائمة التركيبات</h1>
+
+<a href="{% url 'installations:create' %}" class="btn btn-primary mb-3">إضافة تركيب جديد</a>
+
+<table class="table table-striped table-hover">
+    <thead>
+        <tr>
+            <th>موقع التركيب</th>
+            <th>التاريخ</th>
+            <th>اسم الفني</th>
+            <th>فاتورة الشراء</th>
+            <th>إجمالي المدفوع</th>
+            <th>الصافي</th>
+            <th>إجراءات</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for installation in installations %}
+        <tr>
+            <td>{{ installation.installation_site }}</td>
+            <td>{{ installation.installation_date|date:"Y-m-d" }}</td>
+            <td>{{ installation.technician_name }}</td>
+            <td>
+                {% if installation.purchase_invoice_file %}
+                <a href="{{ installation.purchase_invoice_file.url }}" target="_blank">عرض</a>
+                {% else %}
+                -
+                {% endif %}
+            </td>
+            <td>{{ installation.total_paid|intcomma }}</td>
+            <td>{{ installation.net_amount|intcomma }}</td>
+            <td>
+                <a href="{% url 'installations:detail' installation.pk %}" class="btn btn-sm btn-info">عرض</a>
+                <a href="{% url 'installations:update' installation.pk %}" class="btn btn-sm btn-warning">تعديل</a>
+                <a href="{% url 'installations:delete' installation.pk %}" class="btn btn-sm btn-danger">حذف</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="7" class="text-center">لا توجد تركيبات مسجلة</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
